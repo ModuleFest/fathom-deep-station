@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Fathom: Deep Station website
  * Description: The website for Fathom: Deep Station, a ModuleFest game. Renders the home, privacy policy, support and delete-your-data pages on fathom.modulefest.app only.
- * Version: 1.0.2
+ * Version: 1.0.3
  * Author: ModuleFest
  * Requires PHP: 7.4
  * License: Proprietary
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FATHOM_SITE_VER', '1.0.2' );
+define( 'FATHOM_SITE_VER', '1.0.3' );
 define( 'FATHOM_SITE_HOST', 'fathom.modulefest.app' );
 
 /** True when the current site is the Fathom site (so a network activation is harmless elsewhere). */
@@ -486,7 +486,7 @@ function fathom_site_home() {
 function fathom_site_privacy() {
 	?>
 <main id="main">
-<section class="page-head"><div class="wrap"><span class="kicker">Privacy</span><h1>Privacy policy</h1><p>How Fathom: Deep Station and this website handle your information. Last updated 16 December 2026 (version 1.1).</p></div></section>
+<section class="page-head"><div class="wrap"><span class="kicker">Privacy</span><h1>Privacy policy</h1><p>How Fathom: Deep Station and this website handle your information. Last updated 27 December 2026 (version 1.2).</p></div></section>
 <section class="doc"><div class="wrap">
 	<div class="note"><strong>The short version.</strong> Fathom: Deep Station is a game made by ModuleFest. You don't need an account. Your station, progress and settings are saved on your own device. If you sign in to Game Center or Google Play Games, your achievements and scores go to that service, and the app can keep a copy of your save in iCloud or Play Games Saved Games. The game doesn't show adverts, doesn't use analytics or tracking, and never sends your progress to us. Purchases are handled by Apple or Google. We don't sell information about you.</div>
 
@@ -506,6 +506,9 @@ function fathom_site_privacy() {
 
 	<h2>Sharing your results</h2>
 	<p>When you tap Share on a result card, the game opens your device's own share sheet. You choose whether to share and who with. We don't receive anything you share.</p>
+
+	<h2>Notifications</h2>
+	<p>If you turn on notifications, Fathom schedules reminders on your device. No information about them is sent to us. You can turn them off at any time in the game's settings or your device's notification settings.</p>
 
 	<h2>Purchases</h2>
 	<p>Optional in-app purchases (such as Pearl packs) are handled entirely by the App Store or Google Play under their own terms and privacy policies. Purchases are processed by Apple or Google. We receive only standard, anonymous sales reports from them, never your payment details. Your device tells the game that a purchase has completed so it can add what you bought, and your purchase history is kept by Apple or Google in your account with them.</p>
