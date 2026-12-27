@@ -12,8 +12,9 @@ public class MainActivity extends BridgeActivity {
     protected void onCreate(Bundle savedInstanceState) {
         // Google Play Games Services v2 (achievements, leaderboards, Saved Games).
         PlayGamesSdk.initialize(this);
-        // The app's own native plugin; must be registered before super.onCreate.
+        // The app's own native plugins; must be registered before super.onCreate.
         registerPlugin(FathomGameServicesPlugin.class);
+        registerPlugin(FathomNotifyPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // Phones play in portrait only; tablets (smallest width 600 dp or more) in landscape only.

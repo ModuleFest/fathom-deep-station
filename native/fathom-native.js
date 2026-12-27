@@ -6,6 +6,7 @@
  *   - mirrors achievements and leaderboard scores to the store service
  *   - keeps a cloud copy of the save (iCloud key-value store / Play Games Saved Games)
  *     and offers to restore it on a new phone
+ *   - schedules the game's local reminders when the app goes to the background (no server)
  *
  * The game talks to us through its event hook (window.FathomHooks.on, added in v0.29).
  * Store ids come from native/game-services.json, injected as window.FATHOM_GS.
@@ -253,6 +254,32 @@
       });
   }
 
+  // ---------- local reminders ----------
+  // The game decides what to send (window.FathomHooks.notifyPlan()); the phone delivers it.
+  // Leaving the app schedules a fresh list, opening it clears everything and resets the icon badge.
+  var NT = Cap.Plugins.FathomNotify;
+  function ntState(r) { return (r && r.state) || 'denied'; }
+  var notify = {
+    state: function () { return NT.state().then(ntState); },     // 'granted' | 'denied' | 'prompt'
+    request: function () { return NT.request().then(ntState); }, // shows the phone's own permission dialog
+    clear: function () { return NT.clear().catch(function (e) { log('reminders clear failed', e && e.message); }); },
+    openSettings: function () { return NT.openSettings(); }
+  };
+  function notifyPause() {
+    var h = window.FathomHooks;
+    if (!h || !h.notifyPlan) return;
+    NT.schedule({ items: h.notifyPlan() }).catch(function (e) { log('reminders failed', e && e.message); });
+  }
+  function notifyResume() {
+    notify.clear();
+    if (window.FathomHooks && window.FathomHooks.notifyOpened) window.FathomHooks.notifyOpened();
+  }
+  if (NT) {
+    notify.clear();
+    App.addListener('pause', notifyPause);
+    App.addListener('resume', notifyResume);
+  }
+
   // ---------- start ----------
   function start() {
     GS.signIn().then(function (r) {
@@ -292,6 +319,8 @@
     // Share: share({title, text, url, image: dataURL|Blob}) -> Promise<{ok}|{ok:false, cancelled}>.
     canShare: !!SharePl,
     share: share,
+    // Local reminders: {state, request, clear, openSettings}, or null when the app build has no reminders plugin.
+    notify: NT ? notify : null,
     event: onGameEvent
   };
 })();

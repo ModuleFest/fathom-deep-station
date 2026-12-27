@@ -24,7 +24,19 @@ code). Uploads happen 15 s after the game saves and when the app goes to the bac
 while signed out are queued and sent on the next sign-in.
 
 The game can call `window.fathomNative` (only present in the app):
-`available`, `serviceName`, `isSignedIn()`, `signIn()`, `showAchievements()`, `showLeaderboards(mode)`, `syncNow()`.
+`available`, `serviceName`, `isSignedIn()`, `signIn()`, `showAchievements()`, `showLeaderboards(mode)`, `syncNow()`,
+`notify` (`state()`, `request()`, `clear()`, `openSettings()`).
+
+### Local reminders
+
+The phone schedules these itself: no server, no push service, and no Xcode capability needed. When the app goes to the
+background, `notifPlan()` in `index.html` builds the list and the `FathomNotify` plugin (`FathomNotifyPlugin.swift`,
+`FathomNotifyPlugin.java`, `FathomNotifyReceiver.java`) schedules it. Opening the app clears them and the icon badge.
+At most 3 a day (`NT_MAX`), nothing between 21:00 and 09:00, reminder ids 1 to 20 only. `node native/notify-test.cjs`
+checks the schedule, the first ask and the Settings switch in a headless browser.
+
+Before a release, check on a real iPhone and Android phone: allow and refuse the permission, receive a reminder, see the
+badge appear and then clear when the app opens, and (Android) receive one after restarting the phone.
 
 ## One-time setup
 
