@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Fathom: Deep Station website
  * Description: The website for Fathom: Deep Station, a ModuleFest game. Renders the home, privacy policy, support and delete-your-data pages on fathom.modulefest.app only.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Author: ModuleFest
  * Requires PHP: 7.4
  * License: Proprietary
@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FATHOM_SITE_VER', '1.0.3' );
+define( 'FATHOM_SITE_VER', '1.0.4' );
 define( 'FATHOM_SITE_HOST', 'fathom.modulefest.app' );
 
 /** True when the current site is the Fathom site (so a network activation is harmless elsewhere). */
@@ -508,7 +508,7 @@ function fathom_site_privacy() {
 	<p>When you tap Share on a result card, the game opens your device's own share sheet. You choose whether to share and who with. We don't receive anything you share.</p>
 
 	<h2>Notifications</h2>
-	<p>If you turn on notifications, Fathom schedules reminders on your device. No information about them is sent to us. You can turn them off at any time in the game's settings or your device's notification settings.</p>
+	<p>If you turn on notifications, Fathom schedules reminders on your device. No information about them is sent to us.</p>
 
 	<h2>Purchases</h2>
 	<p>Optional in-app purchases (such as Pearl packs) are handled entirely by the App Store or Google Play under their own terms and privacy policies. Purchases are processed by Apple or Google. We receive only standard, anonymous sales reports from them, never your payment details. Your device tells the game that a purchase has completed so it can add what you bought, and your purchase history is kept by Apple or Google in your account with them.</p>
