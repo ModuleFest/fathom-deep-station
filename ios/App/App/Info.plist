@@ -4,6 +4,15 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>es</string>
+		<string>it</string>
+		<string>pt-PT</string>
+	</array>
 	<key>CFBundleDisplayName</key>
         <string>Fathom</string>
 	<key>CFBundleExecutable</key>

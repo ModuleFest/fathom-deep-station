@@ -45,6 +45,27 @@
   function storeId(entry) { return entry ? entry[PLATFORM] : ''; }
   function log() { try { console.log.apply(console, ['[fathom-native]'].concat([].slice.call(arguments))); } catch (e) {} }
 
+  // ---------- language ----------
+  // The few texts the phone itself shows (the cloud save question), in the game's six languages.
+  // Order: French, German, Spanish, Italian, Portuguese. {n} name, {m} mission, {d} date.
+  var LIX = { fr: 0, de: 1, es: 2, it: 3, pt: 4 };
+  var TXT = {
+    'Continue from cloud save?': ['Reprendre la sauvegarde cloud ?', 'Cloud-Spielstand fortsetzen?', '¿Continuar desde la nube?', 'Continuare dal cloud?', 'Continuar a partir da nuvem?'],
+    'A newer save was found in the cloud.': ['Une sauvegarde plus récente a été trouvée dans le cloud.', 'In der Cloud liegt ein neuerer Spielstand.', 'Hay una partida más reciente en la nube.', 'Nel cloud c\'è un salvataggio più recente.', 'Há um jogo guardado mais recente na nuvem.'],
+    'We found your saved station in the cloud.': ['Nous avons retrouvé votre station dans le cloud.', 'Wir haben deine gespeicherte Station in der Cloud gefunden.', 'Hemos encontrado tu estación en la nube.', 'Abbiamo trovato la tua stazione nel cloud.', 'Encontrámos a tua estação na nuvem.'],
+    '{n}, mission {m}\nSaved {d}': ['{n}, mission {m}\nSauvegarde : {d}', '{n}, Mission {m}\nGespeichert: {d}', '{n}, misión {m}\nGuardada: {d}', '{n}, missione {m}\nSalvata: {d}', '{n}, missão {m}\nGuardado: {d}'],
+    'Using it replaces the station on this device.': ['Elle remplacera la station de cet appareil.', 'Er ersetzt die Station auf diesem Gerät.', 'Sustituirá la estación de este dispositivo.', 'Sostituirà la stazione su questo dispositivo.', 'Vai substituir a estação deste dispositivo.'],
+    'Use cloud save': ['Utiliser le cloud', 'Cloud verwenden', 'Usar la nube', 'Usa il cloud', 'Usar a nuvem'],
+    'Keep this device': ['Garder cet appareil', 'Dieses Gerät behalten', 'Mantener este dispositivo', 'Tieni questo dispositivo', 'Manter este dispositivo'],
+    'Start fresh': ['Recommencer', 'Neu anfangen', 'Empezar de cero', 'Ricomincia', 'Começar de novo']
+  };
+  function lang() {
+    var v = 'auto';
+    try { v = JSON.parse(localStorage.getItem('abyssal-settings')).lang || 'auto'; } catch (e) {}
+    return v === 'auto' ? (navigator.language || 'en').slice(0, 2).toLowerCase() : v;
+  }
+  function T(s) { var i = LIX[lang()]; return i == null ? s : TXT[s][i]; }
+
   // ---------- achievements & scores ----------
   function unlock(id) {
     if (st.sent[id]) return;
@@ -163,10 +184,11 @@
       if (snap.savedAt <= localAt + 60000) { ready(); return; } // ours is as new or newer
       var s = snap.summary || {};
       var when = new Date(snap.savedAt).toLocaleString();
-      var msg = (hasLocal ? 'A newer save was found in the cloud.\n\n' : 'We found your saved station in the cloud.\n\n') +
-        (s.name || 'Deep Station') + ', mission ' + (s.mission || 0) + '\nSaved ' + when +
-        (hasLocal ? '\n\nUsing it replaces the station on this device.' : '');
-      Dialog.confirm({ title: 'Continue from cloud save?', message: msg, okButtonTitle: 'Use cloud save', cancelButtonTitle: hasLocal ? 'Keep this device' : 'Start fresh' })
+      var info = { n: s.name || 'Deep Station', m: s.mission || 0, d: when };
+      var msg = T(hasLocal ? 'A newer save was found in the cloud.' : 'We found your saved station in the cloud.') + '\n\n' +
+        T('{n}, mission {m}\nSaved {d}').replace(/\{(\w)\}/g, function (_, k) { return info[k]; }) +
+        (hasLocal ? '\n\n' + T('Using it replaces the station on this device.') : '');
+      Dialog.confirm({ title: T('Continue from cloud save?'), message: msg, okButtonTitle: T('Use cloud save'), cancelButtonTitle: T(hasLocal ? 'Keep this device' : 'Start fresh') })
         .then(function (r) { if (r.value) restore(snap); else ready(); });
     }).catch(function (e) { log('cloud load failed', e && e.message); });
   }
