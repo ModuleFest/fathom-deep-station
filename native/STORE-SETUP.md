@@ -86,6 +86,26 @@ so set them in the consoles, not in code.
 
 Icons for achievements, leaderboards and purchases (512x512, named by achievement id, `lb-<mode>` and `iap-<pack>`) are in `native/store-icons/`. 1024x1024 versions for Game Center and App Store promo images are in the project files under `abyssal-station/store-icons/`.
 
+### Languages
+
+The game ships in English, French, German, Spanish, Italian and European Portuguese. To add a language, change all of these:
+
+- **Game:** `LANGS`, `LIX`, `I18N`, `I18NP` and `ROOMN` in `index.html`, and `TXT` in `native/fathom-native.js`.
+- **iOS:** a `<code>.lproj/InfoPlist.strings` folder in `ios/App/App`, added to the Xcode project, plus `CFBundleLocalizations` in
+  `Info.plist`. The App Store page reads its Languages row from these. After archiving, check that `App.app` in the `.ipa` has one
+  `.lproj` folder per language.
+- **Android:** `res/values-<code>/strings.xml`.
+- **Store pages:** `localizations` in `native/store-listing/listing.json`.
+- **Achievements, leaderboards and purchases:** the `i18n` entries in `native/game-services.json`. Type them into the localisation
+  fields in App Store Connect and Play Console.
+
+All game text is translated from game version 0.43.0 (iOS build 9). Names stay in English: crew, visiting scientists, ships, film titles and
+the station. The translated store texts describe that version, so publish them together with build 9 or later, not with build 5.
+
+How a line gets translated: the game writes English, and `trLine` looks the whole line up in `I18N`, then in the `I18NP` patterns (for lines with
+numbers or names), then sentence by sentence. A line with no match stays in English, so when you change an English text, change its key too.
+Signs drawn on the station go through the same tables.
+
 ## iPhone and iPad (Xcode)
 
 1. `npm run ios` opens the project in Xcode.

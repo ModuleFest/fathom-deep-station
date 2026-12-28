@@ -1,0 +1,2 @@
+/* One folder per game language: the App Store reads its Languages row from these. */
+CFBundleDisplayName = "Fathom";

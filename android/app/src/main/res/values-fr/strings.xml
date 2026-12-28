@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- One folder per game language, so Google Play lists it. The name stays Fathom everywhere. -->
+<resources>
+    <string name="app_name">Fathom</string>
+    <string name="title_activity_main">Fathom</string>
+</resources>
