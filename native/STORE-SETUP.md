@@ -99,7 +99,12 @@ The game ships in English, French, German, Spanish, Italian and European Portugu
 - **Achievements, leaderboards and purchases:** the `i18n` entries in `native/game-services.json`. Type them into the localisation
   fields in App Store Connect and Play Console.
 
-Room descriptions, event pop-ups and the log are still English. The store texts say so: remove that line once they are translated.
+All game text is translated from game version 0.43.0 (iOS build 9). Names stay in English: crew, visiting scientists, ships, film titles and
+the station. The translated store texts describe that version, so publish them together with build 9 or later, not with build 5.
+
+How a line gets translated: the game writes English, and `trLine` looks the whole line up in `I18N`, then in the `I18NP` patterns (for lines with
+numbers or names), then sentence by sentence. A line with no match stays in English, so when you change an English text, change its key too.
+Signs drawn on the station go through the same tables.
 
 ## iPhone and iPad (Xcode)
 
